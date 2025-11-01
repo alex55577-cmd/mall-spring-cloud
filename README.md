@@ -1,6 +1,10 @@
 后台接口: https://easydoc.net/s/78237135/ZUqEdvA4/vXMBBgw1
 
 renren后台: http://192.168.1.102:8001/#/login
+
+## 消息队列架构
+
+详细的消息队列架构图和说明请查看：[消息队列架构文档](docs/message-queue-architecture.md)
 ## 采购单维护(自营)
 
 ![](https://pic.vbean.eu.org/images/2024/03/5723fba21f9899e54f87b0b771fdbacf.png)
