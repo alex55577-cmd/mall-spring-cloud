@@ -161,22 +161,22 @@ sequenceDiagram
 
 ### 订单延时队列配置
 
-```java
-// order.delay.queue 配置
+```yaml
+# order.delay.queue 配置
 x-dead-letter-exchange: order-event-exchange
 x-dead-letter-routing-key: order.release.order
-x-message-ttl: 60000 (60秒)
+x-message-ttl: 60000  # 60秒
 ```
 
 当订单创建消息发送到 `order.delay.queue` 后，60秒内没有被消费，消息会自动过期，并以 `order.release.order` 作为路由键重新发送到 `order-event-exchange`，最终路由到 `order.release.order.queue` 进行订单关闭处理。
 
 ### 库存延时队列配置
 
-```java
-// stock.delay.queue 配置
+```yaml
+# stock.delay.queue 配置
 x-dead-letter-exchange: stock-event-exchange
 x-dead-letter-routing-key: stock.release
-x-message-ttl: 120000 (120秒)
+x-message-ttl: 120000  # 120秒
 ```
 
 当库存锁定消息发送到 `stock.delay.queue` 后，120秒内没有被消费，消息会自动过期，并以 `stock.release` 作为路由键重新发送到 `stock-event-exchange`，最终路由到 `stock.release.stock.queue` 进行库存释放处理。
@@ -186,7 +186,7 @@ x-message-ttl: 120000 (120秒)
 ### 生产者确认机制 (Publisher Confirms)
 
 配置项：
-- `spring.rabbitmq.publisher-confirms=true` - 开启发送方确认
+- `spring.rabbitmq.publisher-confirm-type=correlated` - 开启发送方确认（推荐使用此配置，替代已废弃的 publisher-confirms）
 - `spring.rabbitmq.publisher-returns=true` - 开启发送失败回调
 - `spring.rabbitmq.template.mandatory=true` - 消息路由失败时返回给生产者
 
